@@ -58,3 +58,9 @@ In its simplest form, the ViewModel only needs this update function to work. In 
 
 ## ViewModel
 `EiffelViewModel` is based on the existing `ViewModel` from Android's [Architecture Components](https://developer.android.com/topic/libraries/architecture/viewmodel). It acts as a hub providing an observable `State`, the dispatching of `Actions` and ties these together with the given `Update`. State is also retained across configuration changes and part or all of it may be restored after process death. For advanced use cases it optionally takes a chain of `Interceptions`.
+
+## Interceptions
+`Interceptions` allow you to interact with an incoming `Action` before it reaches the corresponding `Update`. When an `Action` is dispatched, the first item in the ViewModel's `Interception` chain is invoked. The `Interception` can simply ignore the `Action` and forward it, do some unrelated work like logging, pass on a modified or completely different `Action`, block it from ever reaching the `Update` or simply consume it and return a resulting `Action`. For a lot of these use cases, Eiffel already provides built-in `Interceptions` but you can also simply implement your own.
+
+### Commands
+`Command` is a special type of `Interception` that allows you to run asynchronous side effects without blocking state updates. It leverages the full power of Kotlin Coroutines and provides a CoroutineScope bound to the ViewModel's lifecycle to support easy cancellation of asynchronous work. There also is a `LiveCommand` variant with first-class support for Kotlin Flow.
